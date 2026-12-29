@@ -29,7 +29,7 @@ int getValidInt(int min, int max) {
     char ch;
     while (1) {
         if (scanf("%d", &num) != 1) {
-            printf("ÊäÈë·Ç·¨£¡ÇëÊäÈë [%d, %d] Ö®¼äµÄÕûÊı: ", min, max);
+            printf("è¾“å…¥éæ³•ï¼è¯·è¾“å…¥ [%d, %d] ä¹‹é—´çš„æ•´æ•°: ", min, max);
             while ((ch = getchar()) != '\n' && ch != EOF);
             continue;
         }
@@ -40,11 +40,11 @@ int getValidInt(int min, int max) {
             }
         }
         if (invalidSuffix) {
-            printf("ÊäÈë°üº¬·Ç·¨×Ö·û£¡ÇëÊäÈë´¿ÕûÊı: ");
+            printf("è¾“å…¥åŒ…å«éæ³•å­—ç¬¦ï¼è¯·è¾“å…¥çº¯æ•´æ•°: ");
             continue;
         }
         if (num < min || num > max) {
-            printf("ÊıÖµÔ½½ç£¡ÇëÊäÈë [%d, %d] Ö®¼äµÄÕûÊı: ", min, max);
+            printf("æ•°å€¼è¶Šç•Œï¼è¯·è¾“å…¥ [%d, %d] ä¹‹é—´çš„æ•´æ•°: ", min, max);
             continue;
         }
 
@@ -57,11 +57,11 @@ int readMenuInt(int min, int max) {
         if (cin >> x) {
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             if (x >= min && x <= max) return x;
-            cout << "ÊäÈëÔ½½ç£¬ÇëÖØĞÂÊäÈë [" << min << "," << max << "]: ";
+            cout << "è¾“å…¥è¶Šç•Œï¼Œè¯·é‡æ–°è¾“å…¥ [" << min << "," << max << "]: ";
         } else {
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n'); 
-            cout << "ÊäÈë·Ç·¨£¬ÇëÖØĞÂÊäÈëÕûÊı: ";
+            cout << "è¾“å…¥éæ³•ï¼Œè¯·é‡æ–°è¾“å…¥æ•´æ•°: ";
         }
     }
 }
@@ -99,35 +99,37 @@ class LinkedList {
 	void init(){
 		while (1){
 			clearScreen();
-			cout << "\n=======»¶Ó­À´µ½ÔË¶¯Ô±³É¼¨ÏµÍ³=======\n";
-			cout << "1. Â¼Èë³É¼¨\n"; 
-			cout << "2. ²éÑ¯³É¼¨\n"; 
-			cout << "3. É¾³ı³É¼¨\n"; 
-			cout << "4. ³É¼¨ÅÅĞò\n"; 
-			cout << "5. µ¼ÈëÊı¾İ\n"; 
-			cout << "0. ÍË³öÏµÍ³\n";
-			int method = readMenuInt(0, 5);
+			cout << "\n=======æ¬¢è¿æ¥åˆ°è¿åŠ¨å‘˜æˆç»©ç³»ç»Ÿ=======\n";
+			cout << "1. å½•å…¥æˆç»©\n"; 
+			cout << "2. æŸ¥è¯¢æˆç»©\n"; 
+			cout << "3. åˆ é™¤æˆç»©\n"; 
+			cout << "4. æˆç»©æ’åº\n"; 
+			cout << "5. å¯¼å…¥æ•°æ®\n"; 
+			cout << "6. å¯¼å‡ºæ•°æ®\n"; 
+			cout << "0. é€€å‡ºç³»ç»Ÿ\n";
+			int method = readMenuInt(0, 6);
 			switch (method){
 				case 1: insert(); break;
 				case 2: search(); break;
 				case 3: remove(); break;
 				case 4: arrange(); break; 
 				case 5: import(); break; 
+				case 6: exportFile(); break;
 				case 0: exit(0);
-				default: cout << "ÊäÈëÓĞÎó£¬ÇëÖØĞÂÑ¡Ôñ£¡\n"; Sleep(1000); 
+				default: cout << "è¾“å…¥æœ‰è¯¯ï¼Œè¯·é‡æ–°é€‰æ‹©ï¼\n"; Sleep(1000); 
 			}
 		}
 	}
 	void search(){
 		while (1){
 			clearScreen();
-			cout << "\n=======ÔË¶¯Ô±²éÑ¯ÏµÍ³=======\n";
-			cout << "1. °´ÔË¶¯Ô±ÏîÄ¿²éÑ¯\n"; 
-			cout << "2. °´ÔË¶¯Ô±Ãû³Æ²éÑ¯\n"; 
-			cout << "3. °´ÔË¶¯Ô±³É¼¨²éÑ¯\n"; 
-			cout << "4. °´ÔË¶¯Ô±³É¼¨È¡µÃÈÕÆÚ²éÑ¯\n"; 
-			cout << "5. Êä³öÈ«²¿³É¼¨\n"; 
-			cout << "0. ·µ»ØÖ÷²Ëµ¥\n";
+			cout << "\n=======è¿åŠ¨å‘˜æŸ¥è¯¢ç³»ç»Ÿ=======\n";
+			cout << "1. æŒ‰è¿åŠ¨å‘˜é¡¹ç›®æŸ¥è¯¢\n"; 
+			cout << "2. æŒ‰è¿åŠ¨å‘˜åç§°æŸ¥è¯¢\n"; 
+			cout << "3. æŒ‰è¿åŠ¨å‘˜æˆç»©æŸ¥è¯¢\n"; 
+			cout << "4. æŒ‰è¿åŠ¨å‘˜æˆç»©å–å¾—æ—¥æœŸæŸ¥è¯¢\n"; 
+			cout << "5. è¾“å‡ºå…¨éƒ¨æˆç»©\n"; 
+			cout << "0. è¿”å›ä¸»èœå•\n";
 			int method = readMenuInt(0, 5);
 			switch (method) {
 				case 1: searchByDomain(); break;
@@ -136,53 +138,53 @@ class LinkedList {
 				case 4: searchByDate(); break;
 				case 5: searchByAll(); break;
 				case 0: return;
-				default: cout << "ÊäÈëÓĞÎó£¬ÇëÖØĞÂÑ¡Ôñ£¡\n"; Sleep(1000); 
+				default: cout << "è¾“å…¥æœ‰è¯¯ï¼Œè¯·é‡æ–°é€‰æ‹©ï¼\n"; Sleep(1000); 
 			}
 		}
 	}
 	void insert(){
 		while(1){
 			clearScreen();
-			cout << "\n=======ÔË¶¯Ô±³É¼¨Â¼ÈëÏµÍ³=======\n";
-			cout << "***×¢Òâ£¬ËùÓĞÂ¼Èë²»¿ÉÊ¹ÓÃ¿Õ¸ñ»»ĞĞ***\n";
-			cout << "1. Î²¶Ë²åÈë\n";
-			cout << "2. Í·²¿²åÈë\n";
-			cout << "3. ÖĞ¼ä²åÈë\n";
-			cout << "0. ·µ»ØÖ÷²Ëµ¥\n";
+			cout << "\n=======è¿åŠ¨å‘˜æˆç»©å½•å…¥ç³»ç»Ÿ=======\n";
+			cout << "***æ³¨æ„ï¼Œæ‰€æœ‰å½•å…¥ä¸å¯ä½¿ç”¨ç©ºæ ¼æ¢è¡Œ***\n";
+			cout << "1. å°¾ç«¯æ’å…¥\n";
+			cout << "2. å¤´éƒ¨æ’å…¥\n";
+			cout << "3. ä¸­é—´æ’å…¥\n";
+			cout << "0. è¿”å›ä¸»èœå•\n";
 			int method = readMenuInt(0, 3);
 			switch(method){
 				case 1: insertTail(); break;
 				case 2: insertHead(); break;
 				case 3: insertMid(); break;
 				case 0: return;
-				default: cout << "ÊäÈëÓĞÎó£¬ÇëÖØĞÂÑ¡Ôñ£¡\n"; Sleep(1000); 
+				default: cout << "è¾“å…¥æœ‰è¯¯ï¼Œè¯·é‡æ–°é€‰æ‹©ï¼\n"; Sleep(1000); 
 			} 
 		}
 	}
 	void remove(){
 		while(1){
 			clearScreen();
-			cout << "\n=======ÔË¶¯Ô±³É¼¨É¾³ıÏµÍ³=======\n";
-			cout << "1. °´ĞòºÅÉ¾³ı\n";
-			cout << "2. ÅúÁ¿É¾³ı\n";
-			cout << "0. ·µ»ØÖ÷²Ëµ¥\n";
+			cout << "\n=======è¿åŠ¨å‘˜æˆç»©åˆ é™¤ç³»ç»Ÿ=======\n";
+			cout << "1. æŒ‰åºå·åˆ é™¤\n";
+			cout << "2. æ‰¹é‡åˆ é™¤\n";
+			cout << "0. è¿”å›ä¸»èœå•\n";
 			int method = readMenuInt(0, 2);
 			switch(method){
 				case 1: removeSingle(); break;
 				case 2: removeMulti(); break;
 				case 0: return;
-				default: cout << "ÊäÈëÓĞÎó£¬ÇëÖØĞÂÑ¡Ôñ£¡\n"; Sleep(1000); 
+				default: cout << "è¾“å…¥æœ‰è¯¯ï¼Œè¯·é‡æ–°é€‰æ‹©ï¼\n"; Sleep(1000); 
 			} 
 		}
 	}
 	void arrange(){
         clearScreen();
-        cout << "\n=======ÔË¶¯Ô±³É¼¨ÅÅĞòÏµÍ³=======\n";
-        cout << "1. °´Äê·İÅÅĞò\n";
-        cout << "2. °´ĞÕÃûÅÅĞò\n";
-        cout << "3. °´ÁìÓòÅÅĞò\n";
-        cout << "4. °´2->1->3Ë³ĞòÅÅºÃºóÉ¾³ıÖØ¸´Êı¾İ\n";
-        cout << "0. ·µ»ØÖ÷²Ëµ¥\n";
+        cout << "\n=======è¿åŠ¨å‘˜æˆç»©æ’åºç³»ç»Ÿ=======\n";
+        cout << "1. æŒ‰å¹´ä»½æ’åº\n";
+        cout << "2. æŒ‰å§“æ’åº\n";
+        cout << "3. æŒ‰é¢†åŸŸæ’åº\n";
+        cout << "4. æŒ‰2->1->3é¡ºåºæ’å¥½ååˆ é™¤é‡å¤æ•°æ®\n";
+        cout << "0. è¿”å›ä¸»èœå•\n";
         int method = readMenuInt(0, 4);
         switch (method){
 				case 1: arrangeYear(); break;
@@ -190,9 +192,9 @@ class LinkedList {
 				case 3: arrangeDomain(); break;
 				case 4: arrangeAll(); break; 
 				case 0: return;
-				default: cout << "ÊäÈëÓĞÎó£¬ÇëÖØĞÂÑ¡Ôñ£¡\n"; Sleep(1000); 
+				default: cout << "è¾“å…¥æœ‰è¯¯ï¼Œè¯·é‡æ–°é€‰æ‹©ï¼\n"; Sleep(1000); 
 		}
-        cout << "\nÅÅĞòÍê³É£¡\n";
+        cout << "\næ’åºå®Œæˆï¼\n";
         Node* p = head;
         int idx = 1;
         while (p != NULL) {
@@ -200,12 +202,12 @@ class LinkedList {
             printAthlete(p);
             p = p->next;
         }
-        cout << "°´ÈÎÒâ¼ü·µ»Ø\n";
+        cout << "æŒ‰ä»»æ„é”®è¿”å›\n";
         waitAnyKey();
 	}
 	void import() {
 	    string filename;
-	    cout << "ÇëÊäÈëÒªµ¼ÈëµÄÎÄ¼şÂ·¾¶£¨Ö±½Ó»Ø³µÓÃÄ¬ÈÏ init_athletes_data.csv£©: ";
+	    cout << "è¯·è¾“å…¥è¦å¯¼å…¥çš„æ–‡ä»¶è·¯å¾„ï¼ˆç›´æ¥å›è½¦ç”¨é»˜è®¤ init_athletes_data.csvï¼‰: ";
 	    if (!getline(cin, filename)) {
 	        cin.clear();
 	        filename = "";
@@ -213,15 +215,42 @@ class LinkedList {
 	    if (filename.empty()) filename = "init_athletes_data.csv";
 	
 	    int n = importFromFile(filename);
-	    if (n == -1)      cout << "ÎÄ¼ş²»´æÔÚ»òÎŞ·¨´ò¿ª£¬Çë¼ì²éÂ·¾¶¡£\n";
-	    else if (n == 0)  cout << "ÎÄ¼şÎª¿Õ»òÈ«²¿¼ÇÂ¼·Ç·¨¡£\n";
-	    cout << "°´ÈÎÒâ¼ü·µ»Ø"; 
+	    if (n == -1)      cout << "æ–‡ä»¶ä¸å­˜åœ¨æˆ–æ— æ³•æ‰“å¼€ï¼Œè¯·æ£€æŸ¥è·¯å¾„ã€‚\n";
+	    else if (n == 0)  cout << "æ–‡ä»¶ä¸ºç©ºæˆ–å…¨éƒ¨è®°å½•éæ³•ã€‚\n";
+	    cout << "æŒ‰ä»»æ„é”®è¿”å›"; 
 	    waitAnyKey();
 	}
+	void exportFile() {
+        if (head == NULL) {
+            cout << "å½“å‰æ— è¿åŠ¨å‘˜æˆç»©ï¼Œæ— æ³•å¯¼å‡ºï¼\n";
+            cout << "æŒ‰ä»»æ„é”®è¿”å›\n"; 
+            waitAnyKey();
+            return;
+        }
+
+        string filename;
+        cout << "è¯·è¾“å…¥è¦å¯¼å‡ºçš„æ–‡ä»¶è·¯å¾„ï¼ˆç›´æ¥å›è½¦ç”¨é»˜è®¤ athletes_export.csvï¼‰: ";
+        if (!getline(cin, filename)) {
+            cin.clear();
+            filename = "";
+        }
+        if (filename.empty()) filename = "athletes_export.csv";
+        cout << "1. è¦†ç›–å†™å…¥   2. è¿½åŠ å†™å…¥\nè¯·é€‰æ‹©: ";
+        int mode = getValidInt(1, 2);
+
+        int n = exportToFile(filename, mode == 2);
+        if (n == -1) {
+            cout << "å¯¼å‡ºå¤±è´¥ï¼Œè¯·æ£€æŸ¥è·¯å¾„æƒé™ã€‚\n";
+        } else if (n == 0) {
+            cout << "é“¾è¡¨ä¸ºç©ºï¼Œæœªå¯¼å‡ºä»»ä½•æ•°æ®ã€‚\n";
+        }
+        cout << "æŒ‰ä»»æ„é”®è¿”å›\n"; 
+        waitAnyKey();
+    }
     int importFromFile(const string& filename) {
         ifstream fin(filename.c_str());
         if (!fin.is_open()) {
-            cout << "ÎŞ·¨´ò¿ªÎÄ¼ş: " << filename << "\n";
+            cout << "æ— æ³•æ‰“å¼€æ–‡ä»¶: " << filename << "\n";
             return -1;
         }
 
@@ -243,22 +272,22 @@ class LinkedList {
                   (ss >> day) && ss.get() &&
                   getline(ss, first, ',') &&
                   getline(ss, last))) {
-                cout << "µÚ " << lineNo << " ĞĞ¸ñÊ½´íÎó£¬ÒÑÌø¹ı\n";
+                cout << "ç¬¬ " << lineNo << " è¡Œæ ¼å¼é”™è¯¯ï¼Œå·²è·³è¿‡\n";
                 skipped++;
                 continue;
             }
             if (domain.empty() || score.empty() || first.empty() || last.empty()) {
-                cout << "µÚ " << lineNo << " ĞĞÓĞ×Ö¶ÎÎª¿Õ£¬ÒÑÌø¹ı\n";
+                cout << "ç¬¬ " << lineNo << " è¡Œæœ‰å­—æ®µä¸ºç©ºï¼Œå·²è·³è¿‡\n";
                 skipped++;
                 continue;
             }
             if (year < 1800 || year > 2030) {
-                cout << "µÚ " << lineNo << " ĞĞÄê·İÔ½½ç£¬ÒÑÌø¹ı\n";
+                cout << "ç¬¬ " << lineNo << " è¡Œå¹´ä»½è¶Šç•Œï¼Œå·²è·³è¿‡\n";
                 skipped++;
                 continue;
             }
             if (month < 1 || month > 12) {
-                cout << "µÚ " << lineNo << " ĞĞÔÂ·İ·Ç·¨£¬ÒÑÌø¹ı\n";
+                cout << "ç¬¬ " << lineNo << " è¡Œæœˆä»½éæ³•ï¼Œå·²è·³è¿‡\n";
                 skipped++;
                 continue;
             }
@@ -272,7 +301,7 @@ class LinkedList {
                 } break;
             }
             if (day < 1 || day > maxDay) {
-                cout << "µÚ " << lineNo << " ĞĞÈÕÆÚ·Ç·¨£¬ÒÑÌø¹ı\n";
+                cout << "ç¬¬ " << lineNo << " è¡Œæ—¥æœŸéæ³•ï¼Œå·²è·³è¿‡\n";
                 skipped++;
                 continue;
             }
@@ -299,106 +328,145 @@ class LinkedList {
             imported++;
         }
         fin.close();
-        cout << "\nµ¼ÈëÍê³É: ³É¹¦ " << imported << " Ìõ, Ìø¹ı " << skipped << " Ìõ\n";
+        cout << "\nå¯¼å…¥å®Œæˆ: æˆåŠŸ " << imported << " æ¡, è·³è¿‡ " << skipped << " æ¡\n";
         Sleep(1500);
         return imported;
     }
+    int exportToFile(const string& filename, bool append = false) {
+        if (head == NULL) {
+            cout << "å½“å‰æ— è¿åŠ¨å‘˜æˆç»©ï¼Œæ— æ³•å¯¼å‡ºï¼\n";
+            return 0;
+        }
+        ios::openmode mode = ios::out | (append ? ios::app : ios::trunc);
+        ofstream fout(filename.c_str(), mode);
+        if (!fout.is_open()) {
+            cout << "æ— æ³•å†™å…¥æ–‡ä»¶: " << filename << "\n";
+            return -1;
+        }
+        if (!append) {
+            fout << "# è¿åŠ¨å‘˜æˆç»©æ•°æ®æ–‡ä»¶\n";
+            fout << "domain,score,year,month,day,first_name,last_name\n";
+        }
+
+        int exported = 0;
+        for (Node* p = head; p != NULL; p = p->next) {
+            fout << p->domain   << ','
+                 << p->score    << ','
+                 << p->date_year  << ','
+                 << p->date_month << ','
+                 << p->date_day   << ','
+                 << p->first_name << ','
+                 << p->last_name  << '\n';
+            exported++;
+        }
+
+        fout.close();
+        cout << "\nå¯¼å‡ºå®Œæˆ: å…±å†™å‡º " << exported << " æ¡è®°å½•åˆ° " << filename << "\n";
+        Sleep(1500);
+        return exported;
+    }
 	void searchByDomain() {
 		if (head == NULL){
-			cout << "µ±Ç°ÎŞÔË¶¯Ô±³É¼¨£¡\n";
-			cout << "°´ÈÎÒâ¼ü·µ»Ø\n";
-			int a; cin >> a; 
-			return ;
+			cout << "å½“å‰æ— è¿åŠ¨å‘˜æˆç»©ï¼\n";
+			cout << "æŒ‰ä»»æ„é”®è¿”å›\n";
+			waitAnyKey();
+			return;
 		}
 		char targetDomain[1000];
-		cout << "ÇëÊäÈëÒª²éÑ¯µÄÁìÓò: ";
+		cout << "è¯·è¾“å…¥è¦æŸ¥è¯¢çš„é¢†åŸŸ: ";
 		scanf("%s", targetDomain);
 		Node* p = head;
-		int count = 0;
+		int count = 0, id = 0;
 		while(p != NULL){
+			id++;
 			if (strcmp(p->domain, targetDomain) == 0){
+				printf("[%d] ", id); 
 				printAthlete(p);
 				count++;
 			}
 			p = p->next;
 		}
 		if(count == 0) {
-			printf("Î´ÕÒµ½ÁìÓòÎª [%s] µÄÔË¶¯Ô±£¡\n", targetDomain);
+			printf("æœªæ‰¾åˆ°é¢†åŸŸä¸º [%s] çš„è¿åŠ¨å‘˜ï¼\n", targetDomain);
 		} else {
-			printf("²éÑ¯Íê³É£¬¹²ÕÒµ½ %d ÃûÆ¥ÅäµÄÔË¶¯Ô±¡£\n", count);
+			printf("æŸ¥è¯¢å®Œæˆï¼Œå…±æ‰¾åˆ° %d ååŒ¹é…çš„è¿åŠ¨å‘˜ã€‚\n", count);
 		}
-		cout << "°´ÈÎÒâ¼ü·µ»Ø\n";
+		cout << "æŒ‰ä»»æ„é”®è¿”å›\n";
 		waitAnyKey();
 	}
 	void searchByName(){
 		if (head == NULL){
-			cout << "µ±Ç°ÎŞÔË¶¯Ô±³É¼¨£¡\n";
-			cout << "°´ÈÎÒâ¼ü·µ»Ø\n";
+			cout << "å½“å‰æ— è¿åŠ¨å‘˜æˆç»©ï¼\n";
+			cout << "æŒ‰ä»»æ„é”®è¿”å›\n";
 			waitAnyKey();
 			return ;
 		}
 		char targetName[1000];
-		cout << "ÇëÊäÈëÒª²éÑ¯µÄĞÕ/Ãû: ";
+		cout << "è¯·è¾“å…¥è¦æŸ¥è¯¢çš„å§“/å: ";
 		scanf("%s", targetName);
 		Node* p = head;
-		int count = 0;
+		int count = 0, id = 0;
 		while(p != NULL){
+			id++;
 			if (strcmp(p->first_name, targetName) == 0 || strcmp(p->last_name, targetName) == 0){
+				printf("[%d] ", id); 
 				printAthlete(p);
 				count++;
 			}
 			p = p->next;
 		}
 		if(count == 0) {
-			printf("Î´ÕÒµ½ĞÕÃûÎª [%s] µÄÔË¶¯Ô±£¡\n", targetName);
+			printf("æœªæ‰¾åˆ°å§“åä¸º [%s] çš„è¿åŠ¨å‘˜ï¼\n", targetName);
 		} else {
-			printf("²éÑ¯Íê³É£¬¹²ÕÒµ½ %d ÃûÆ¥ÅäµÄÔË¶¯Ô±¡£\n", count);
+			printf("æŸ¥è¯¢å®Œæˆï¼Œå…±æ‰¾åˆ° %d ååŒ¹é…çš„è¿åŠ¨å‘˜ã€‚\n", count);
 		}
-		cout << "°´ÈÎÒâ¼ü·µ»Ø\n";
+		cout << "æŒ‰ä»»æ„é”®è¿”å›\n";
 		waitAnyKey();
 	}
 	void searchByScore() {
 		if (head == NULL){
-			cout << "µ±Ç°ÎŞÔË¶¯Ô±³É¼¨£¡\n";
-			cout << "°´ÈÎÒâ¼ü·µ»Ø\n";
+			cout << "å½“å‰æ— è¿åŠ¨å‘˜æˆç»©ï¼\n";
+			cout << "æŒ‰ä»»æ„é”®è¿”å›\n";
 			waitAnyKey();
 			return ;
 		}
 		char targetScore[1000];
-		cout << "ÇëÊäÈëÒª²éÑ¯µÄ³É¼¨: ";
+		cout << "è¯·è¾“å…¥è¦æŸ¥è¯¢çš„æˆç»©: ";
 		scanf("%s", targetScore);
 		Node* p = head;
-		int count = 0;
+		int count = 0, id = 0;
 		while(p != NULL){
+			id++;
 			if (strcmp(p->score, targetScore) == 0){
+				printf("[%d] ", id); 
 				printAthlete(p);
 				count++;
 			}
 			p = p->next;
 		}
 		if(count == 0) {
-			printf("Î´ÕÒµ½³É¼¨Îª [%s] µÄÔË¶¯Ô±£¡\n", targetScore);
+			printf("æœªæ‰¾åˆ°æˆç»©ä¸º [%s] çš„è¿åŠ¨å‘˜ï¼\n", targetScore);
 		} else {
-			printf("²éÑ¯Íê³É£¬¹²ÕÒµ½ %d ÃûÆ¥ÅäµÄÔË¶¯Ô±¡£\n", count);
+			printf("æŸ¥è¯¢å®Œæˆï¼Œå…±æ‰¾åˆ° %d ååŒ¹é…çš„è¿åŠ¨å‘˜ã€‚\n", count);
 		}
-		cout << "°´ÈÎÒâ¼ü·µ»Ø\n";
+		cout << "æŒ‰ä»»æ„é”®è¿”å›\n";
 		waitAnyKey();
 	}
 	void searchByDate() {
 		if (head == NULL){
-			cout << "µ±Ç°ÎŞÔË¶¯Ô±³É¼¨£¡\n";
-			cout << "°´ÈÎÒâ¼ü·µ»Ø\n";
+			cout << "å½“å‰æ— è¿åŠ¨å‘˜æˆç»©ï¼\n";
+			cout << "æŒ‰ä»»æ„é”®è¿”å›\n";
 			waitAnyKey();
 			return ;
 		}
 		int targetYear, targetMonth, targetDay;
-		printf("ÇëÊäÈëÒª²éÑ¯µÄÄê·İ£º");
+		printf("è¯·è¾“å…¥è¦æŸ¥è¯¢çš„å¹´ä»½ï¼š");
 		targetYear = getValidInt(1800, 2030);
-		printf("ÇëÊäÈëÒª²éÑ¯µÄÔÂ·İ£º(²»ĞèÒªÇëÊäÈë0)");
+		printf("è¯·è¾“å…¥è¦æŸ¥è¯¢çš„æœˆä»½ï¼šï¼ˆä¸éœ€è¦è¯·è¾“å…¥0ï¼‰");
 		targetMonth = getValidInt(0, 12);
 		bool statusMonth = targetMonth, statusDay = 0; 
 		if(statusMonth){
-			printf("ÇëÊäÈëÒª²éÑ¯µÄÈÕÆÚ£º£¨²»ĞèÒªÇëÊäÈë0£©");
+			printf("è¯·è¾“å…¥è¦æŸ¥è¯¢çš„æ—¥æœŸï¼šï¼ˆä¸éœ€è¦è¯·è¾“å…¥0ï¼‰");
 			switch (targetMonth){
 				case 1: case 3: case 5: case 7: case 8: case 10:
 				case 12: targetDay = getValidInt(0, 31); break;
@@ -416,66 +484,73 @@ class LinkedList {
 			statusDay = targetDay;
 		}
 		Node* p = head;
-		int count = 0;
+		int count = 0, id = 0;
 		if (statusMonth == 0){
 			while(p != NULL){
+				id++;
 				if (p->date_year == targetYear){
+					printf("[%d] ", id); 
 					printAthlete(p);
 					count++;
 				}
 				p = p->next;
 			}
 			if(count == 0) {
-				printf("Î´ÕÒµ½³É¼¨È¡µÃÄê·İÎª [%d] µÄÔË¶¯Ô±£¡\n", targetYear);
+				printf("æœªæ‰¾åˆ°æˆç»©å–å¾—å¹´ä»½ä¸º [%d] çš„è¿åŠ¨å‘˜ï¼\n", targetYear);
 			} else {
-				printf("²éÑ¯Íê³É£¬¹²ÕÒµ½ %d ÃûÆ¥ÅäµÄÔË¶¯Ô±¡£\n", count);
+				printf("æŸ¥è¯¢å®Œæˆï¼Œå…±æ‰¾åˆ° %d ååŒ¹é…çš„è¿åŠ¨å‘˜ã€‚\n", count);
 			}
 		} else if (statusDay == 0){
 			while(p != NULL){
+				id++;
 				if (p->date_year == targetYear && p->date_month == targetMonth){
+					printf("[%d] ", id); 
 					printAthlete(p);
 					count++;
 				}
 				p = p->next;
 			}
 			if(count == 0) {
-				printf("Î´ÕÒµ½³É¼¨È¡µÃÄêÔÂÎª [%d]/[%d] µÄÔË¶¯Ô±£¡\n", targetYear, targetMonth);
+				printf("æœªæ‰¾åˆ°æˆç»©å–å¾—å¹´æœˆä¸º [%d]/[%d] çš„è¿åŠ¨å‘˜ï¼\n", targetYear, targetMonth);
 			} else {
-				printf("²éÑ¯Íê³É£¬¹²ÕÒµ½ %d ÃûÆ¥ÅäµÄÔË¶¯Ô±¡£\n", count);
+				printf("æŸ¥è¯¢å®Œæˆï¼Œå…±æ‰¾åˆ° %d ååŒ¹é…çš„è¿åŠ¨å‘˜ã€‚\n", count);
 			}
 		} else {
 			while(p != NULL){
+				id++;
 				if (p->date_year == targetYear && p->date_month == targetMonth && p->date_day == targetDay){
+					printf("[%d] ", id); 
 					printAthlete(p);
 					count++;
 				}
 				p = p->next;
 			}
 			if(count == 0) {
-				printf("Î´ÕÒµ½³É¼¨È¡µÃÈÕÆÚÎª [%d]/[%d]/[%d] µÄÔË¶¯Ô±£¡\n", targetYear, targetMonth, targetDay);
+				printf("æœªæ‰¾åˆ°æˆç»©å–å¾—æ—¥æœŸä¸º [%d]/[%d]/[%d] çš„è¿åŠ¨å‘˜ï¼\n", targetYear, targetMonth, targetDay);
 			} else {
-				printf("²éÑ¯Íê³É£¬¹²ÕÒµ½ %d ÃûÆ¥ÅäµÄÔË¶¯Ô±¡£\n", count);
+				printf("æŸ¥è¯¢å®Œæˆï¼Œå…±æ‰¾åˆ° %d ååŒ¹é…çš„è¿åŠ¨å‘˜ã€‚\n", count);
 			}
 		}
-		cout << "°´ÈÎÒâ¼ü·µ»Ø\n";
+		cout << "æŒ‰ä»»æ„é”®è¿”å›\n";
 		waitAnyKey();
 	}
 	void searchByAll() {
 		if (head == NULL){
-			cout << "µ±Ç°ÎŞÔË¶¯Ô±³É¼¨£¡\n";
-			cout << "°´ÈÎÒâ¼ü·µ»Ø\n";
-			int a; cin >> a; 
-			return ;
+			cout << "å½“å‰æ— è¿åŠ¨å‘˜æˆç»©ï¼\n";
+			cout << "æŒ‰ä»»æ„é”®è¿”å›\n";
+			waitAnyKey();
+			return;
 		}
 		Node* p = head;
 		int count = 0;
 		while(p != NULL){
-			printAthlete(p);
 			count++;
+			printf("[%d] ", count); 
+			printAthlete(p);
 			p = p->next;
 		}
-		printf("²éÑ¯Íê³É£¬¹²ÕÒµ½ %d ÃûÆ¥ÅäµÄÔË¶¯Ô±¡£\n", count);
-		cout << "°´ÈÎÒâ¼ü·µ»Ø\n";
+		printf("æŸ¥è¯¢å®Œæˆï¼Œå…±æ‰¾åˆ° %d ååŒ¹é…çš„è¿åŠ¨å‘˜ã€‚\n", count);
+		cout << "æŒ‰ä»»æ„é”®è¿”å›\n";
 		waitAnyKey();
 	}
 	Node* insertPublic(){
@@ -485,19 +560,19 @@ class LinkedList {
 		char first_nameNew[1000];
 		char last_nameNew[1000];
 		Node* node = new Node();
-		printf("ÇëÊäÈëÔË¶¯Ô±ÁìÓò£º");
+		printf("è¯·è¾“å…¥è¿åŠ¨å‘˜é¢†åŸŸï¼š");
 		cin >> domainNew;
 		strcpy(node->domain, domainNew);
-		printf("ÇëÊäÈëÔË¶¯Ô±³É¼¨£º");
+		printf("è¯·è¾“å…¥è¿åŠ¨å‘˜æˆç»©ï¼š");
 		cin >> scoreNew;
 		strcpy(node->score, scoreNew);
-		printf("ÇëÊäÈëÔË¶¯Ô±È¡µÃ¸Ã³É¼¨Ëù´¦Äê·İ£º");
+		printf("è¯·è¾“å…¥è¿åŠ¨å‘˜å–å¾—è¯¥æˆç»©æ‰€å¤„å¹´ä»½ï¼š");
 		date_yearNew = getValidInt(1800, 2030);
 		node->date_year = date_yearNew;
-		printf("ÇëÊäÈëÔË¶¯Ô±È¡µÃ¸Ã³É¼¨Ëù´¦ÔÂ·İ£º");
+		printf("è¯·è¾“å…¥è¿åŠ¨å‘˜å–å¾—è¯¥æˆç»©æ‰€å¤„æœˆä»½ï¼š");
 		date_monthNew = getValidInt(1, 12);
 		node->date_month = date_monthNew;
-		printf("ÇëÊäÈëÔË¶¯Ô±È¡µÃ¸Ã³É¼¨Ëù´¦ÈÕÆÚ£º");
+		printf("è¯·è¾“å…¥è¿åŠ¨å‘˜å–å¾—è¯¥æˆç»©æ‰€å¤„æ—¥æœŸï¼š");
 		switch (date_monthNew){
 				case 1: case 3: case 5: case 7: case 8: case 10:
 				case 12: date_dayNew = getValidInt(0, 31); break;
@@ -513,10 +588,10 @@ class LinkedList {
 					}
 		}
 		node->date_day = date_dayNew;
-		printf("ÇëÊäÈëÔË¶¯Ô±µÄĞÕÊÏ£º");
+		printf("è¯·è¾“å…¥è¿åŠ¨å‘˜çš„å§“æ°ï¼š");
 		cin >> first_nameNew;
 		strcpy(node->first_name, first_nameNew);
-		printf("ÇëÊäÈëÔË¶¯Ô±µÄÃû×Ö£º");
+		printf("è¯·è¾“å…¥è¿åŠ¨å‘˜çš„åå­—ï¼š");
 		cin >> last_nameNew;
 		strcpy(node->last_name, last_nameNew);
 		node->next = NULL;
@@ -527,14 +602,14 @@ class LinkedList {
 		if (head == NULL){
 			node->next = head;
 			head = node;
-			cout << "³É¹¦²åÈë£¡\n";
+			cout << "æˆåŠŸæ’å…¥ï¼\n";
 			Sleep(1000); 
 			return;
 		}
 		Node* cur = head;
 		while (cur->next != NULL) cur = cur->next;
 		cur->next = node;
-		cout << "³É¹¦²åÈë£¡\n";
+		cout << "æˆåŠŸæ’å…¥ï¼\n";
 		Sleep(1000); 
 	}
 	void insertHead(){
@@ -542,18 +617,18 @@ class LinkedList {
 		if (head == NULL){
 			node->next = head;
 			head = node;
-			cout << "³É¹¦²åÈë£¡\n";
+			cout << "æˆåŠŸæ’å…¥ï¼\n";
 			Sleep(1000); 
 			return;
 		}
 		node->next = head;
 		head = node;
-		cout << "³É¹¦²åÈë£¡\n"; 
+		cout << "æˆåŠŸæ’å…¥ï¼\n"; 
 		Sleep(1000);
 	}
 	void insertMid(){
 		int pos; 
-		printf("ÄãÏ£Íû¸Ã³É¼¨²åÈëÔÚµÚ¼¸¸öĞòºÅºó£¨µÚÒ»¸öÊı¾İÎª1£©£º"); cin >> pos;
+		printf("ä½ å¸Œæœ›è¯¥æˆç»©æ’å…¥åœ¨ç¬¬å‡ ä¸ªåºå·åï¼ˆç¬¬ä¸€ä¸ªæ•°æ®ä¸º1ï¼‰ï¼š"); cin >> pos;
 		Node* node = insertPublic();
 		if (pos == 0) {
 			node->next = head;
@@ -566,30 +641,30 @@ class LinkedList {
 		}
 		if (cur == NULL){
 			delete node;
-			printf("Î»ÖÃ²»´æÔÚ£¬ÇëÖØÊÔ"); 
+			printf("ä½ç½®ä¸å­˜åœ¨ï¼Œè¯·é‡è¯•"); 
 			Sleep(1000); 
 			return;
 		}
 		node->next = cur->next;
 		cur->next = node;
-		cout << "³É¹¦²åÈë£¡";
+		cout << "æˆåŠŸæ’å…¥ï¼";
 		Sleep(1000); 
 	}
 	void removeSingle() {
 	    if (head == NULL) {
-	        cout << "µ±Ç°ÎŞÔË¶¯Ô±³É¼¨£¡\n";
-	        cout << "°´ÈÎÒâ¼ü·µ»Ø\n";
+	        cout << "å½“å‰æ— è¿åŠ¨å‘˜æˆç»©ï¼\n";
+	        cout << "æŒ‰ä»»æ„é”®è¿”å›\n";
 	        waitAnyKey();
 	        return;
 	    }
-	    printf("ÄãÏ£ÍûÉ¾³ıµÚ¼¸ºÅ³É¼¨£º");
+	    printf("ä½ å¸Œæœ›åˆ é™¤ç¬¬å‡ å·æˆç»©ï¼š");
 	    int pos = getValidInt(1, 10000000);
 	
 	    if (pos == 1) {
 	        Node* temp = head;
 	        head = head->next;
 	        delete temp;
-	        cout << "³É¹¦É¾³ı£¡\n";
+	        cout << "æˆåŠŸåˆ é™¤ï¼\n";
 	        Sleep(1000);
 	        return;
 	    }
@@ -598,31 +673,31 @@ class LinkedList {
 	        prev = prev->next;
 	    }
 	    if (prev->next == NULL) {
-	        cout << "ĞòºÅ²»´æÔÚ£¡\n";
+	        cout << "åºå·ä¸å­˜åœ¨ï¼\n";
 	        Sleep(1000);
 	        return;
 	    }
 	    Node* temp = prev->next;
 	    prev->next = temp->next;
 	    delete temp;
-	    cout << "³É¹¦É¾³ı£¡\n";
+	    cout << "æˆåŠŸåˆ é™¤ï¼\n";
 	    Sleep(1000);
 	}
 	void removeMulti(){
 		if (head == NULL){
-			cout << "µ±Ç°ÎŞÔË¶¯Ô±³É¼¨£¡\n";
-			cout << "°´ÈÎÒâ¼ü·µ»Ø\n";
+			cout << "å½“å‰æ— è¿åŠ¨å‘˜æˆç»©ï¼\n";
+			cout << "æŒ‰ä»»æ„é”®è¿”å›\n";
 			waitAnyKey();
 			return ;
 		}
 		while(1){
 			clearScreen();
-			cout << "\n=======ÅúÁ¿É¾³ı=======\n";
-			cout << "1. °´ÁìÓòÉ¾³ı\n";
-			cout << "2. °´Äê·İÉ¾³ı\n";
-			cout << "3. °´Ãû×ÖÉ¾³ı\n";
-			cout << "4. Çå¿ÕÊı¾İ\n"; 
-			cout << "0. ·µ»ØÖ÷²Ëµ¥\n";
+			cout << "\n=======æ‰¹é‡åˆ é™¤=======\n";
+			cout << "1. æŒ‰é¢†åŸŸåˆ é™¤\n";
+			cout << "2. æŒ‰å¹´ä»½åˆ é™¤\n";
+			cout << "3. æŒ‰åå­—åˆ é™¤\n";
+			cout << "4. æ¸…ç©ºæ•°æ®\n"; 
+			cout << "0. è¿”å›ä¸»èœå•\n";
 			int method = readMenuInt(0, 4);
 			switch(method){
 				case 1: removeMultiDomain(); break;
@@ -630,18 +705,18 @@ class LinkedList {
 				case 3: removeMultiName(); break;
 				case 4: removeAll(); break;
 				case 0: return;
-				default: cout << "ÊäÈëÓĞÎó£¬ÇëÖØĞÂÑ¡Ôñ£¡\n"; Sleep(1000); 
+				default: cout << "è¾“å…¥æœ‰è¯¯ï¼Œè¯·é‡æ–°é€‰æ‹©ï¼\n"; Sleep(1000); 
 			} 
 		}
 	}
 	void removeMultiYear() {
 	    if (head == NULL) {
-	        cout << "µ±Ç°ÎŞÔË¶¯Ô±³É¼¨£¡\n";
-	        cout << "°´ÈÎÒâ¼ü·µ»Ø\n";
+	        cout << "å½“å‰æ— è¿åŠ¨å‘˜æˆç»©ï¼\n";
+	        cout << "æŒ‰ä»»æ„é”®è¿”å›\n";
 	        waitAnyKey();
 	        return;
 	    }
-	    printf("ÄãÏ£ÍûÉ¾³ıÄÄ¸öÄê·İµÄ³É¼¨£º");
+	    printf("ä½ å¸Œæœ›åˆ é™¤å“ªä¸ªå¹´ä»½çš„æˆç»©ï¼š");
 	    int targetYear = getValidInt(1800, 2030);
 	    int count = 0;
 	    Node* prev = NULL;
@@ -661,20 +736,20 @@ class LinkedList {
 	    }
 	
 	    if (count == 0) {
-	        cout << "Î´ÕÒµ½¶ÔÓ¦ÔË¶¯Ô±³É¼¨£¬ÇëÖØÊÔ£¡\n";
+	        cout << "æœªæ‰¾åˆ°å¯¹åº”è¿åŠ¨å‘˜æˆç»©ï¼Œè¯·é‡è¯•ï¼\n";
 	    } else {
-	        printf("³É¹¦É¾³ı [%d] Ìõ³É¼¨\n", count);
+	        printf("æˆåŠŸåˆ é™¤ [%d] æ¡æˆç»©\n", count);
 	    }
 	    Sleep(1000);
 	}
 	void removeMultiDomain(){
 		if (head == NULL) {
-	        cout << "µ±Ç°ÎŞÔË¶¯Ô±³É¼¨£¡\n";
-	        cout << "°´ÈÎÒâ¼ü·µ»Ø\n";
+	        cout << "å½“å‰æ— è¿åŠ¨å‘˜æˆç»©ï¼\n";
+	        cout << "æŒ‰ä»»æ„é”®è¿”å›\n";
 	        int a; cin >> a;
 	        return;
 	    }
-	    printf("ÄãÏ£ÍûÉ¾³ıÄÄ¸öÁìÓòµÄ³É¼¨£º");
+	    printf("ä½ å¸Œæœ›åˆ é™¤å“ªä¸ªé¢†åŸŸçš„æˆç»©ï¼š");
 	    char targetDomain[1000]; scanf("%s", targetDomain);
 	    int count = 0;
 	    Node* prev = NULL;
@@ -694,23 +769,23 @@ class LinkedList {
 	    }
 	
 	    if (count == 0) {
-	        cout << "Î´ÕÒµ½¶ÔÓ¦ÔË¶¯Ô±³É¼¨£¬ÇëÖØÊÔ£¡\n";
+	        cout << "æœªæ‰¾åˆ°å¯¹åº”è¿åŠ¨å‘˜æˆç»©ï¼Œè¯·é‡è¯•ï¼\n";
 	    } else {
-	        printf("³É¹¦É¾³ı [%d] Ìõ³É¼¨\n", count);
+	        printf("æˆåŠŸåˆ é™¤ [%d] æ¡æˆç»©\n", count);
 	    }
 	    Sleep(1000);
 	}
 	void removeMultiName(){
 		if (head == NULL){
-			cout << "µ±Ç°ÎŞÔË¶¯Ô±³É¼¨£¡\n";
-			cout << "°´ÈÎÒâ¼ü·µ»Ø\n";
+			cout << "å½“å‰æ— è¿åŠ¨å‘˜æˆç»©ï¼\n";
+			cout << "æŒ‰ä»»æ„é”®è¿”å›\n";
 			waitAnyKey();
 			return ;
 		}
 		char targetName[1000]; int method; int count = 0; 
-		printf("ÄãÏ£ÍûÉ¾³ıÄÄ¸öÈËÎïµÄ³É¼¨£º"); 
+		printf("ä½ å¸Œæœ›åˆ é™¤å“ªä¸ªäººç‰©çš„æˆç»©ï¼š"); 
 		scanf("%s", targetName);
-		printf("¸ÃÃû×ÖÊÇĞÕ/Ãû£¿£º(1/2)"); 
+		printf("è¯¥åå­—æ˜¯å§“/åï¼Ÿï¼š(1/2)"); 
 		method = getValidInt(1, 2);
 		Node* prev = NULL;
 	    Node* cur = head;
@@ -729,11 +804,11 @@ class LinkedList {
 	        }
 	    }
 		if (count == 0){
-			cout << "Î´ÕÒµ½¶ÔÓ¦ÔË¶¯Ô±³É¼¨£¬ÇëÖØÊÔ£¡\n";
+			cout << "æœªæ‰¾åˆ°å¯¹åº”è¿åŠ¨å‘˜æˆç»©ï¼Œè¯·é‡è¯•ï¼\n";
 			Sleep(1000);
 			return ;
 		}
-		printf("³É¹¦É¾³ı [%d] Ìõ³É¼¨\n", count);
+		printf("æˆåŠŸåˆ é™¤ [%d] æ¡æˆç»©\n", count);
 		Sleep(1000);
 	}
 	void removeAll(){
@@ -742,15 +817,15 @@ class LinkedList {
 			head = head->next;
 			delete temp;
 		}
-		cout << "³É¹¦Çå¿Õ\n";
+		cout << "æˆåŠŸæ¸…ç©º\n";
 		Sleep(1000); 
 	}
 	void arrangeYear(){
-		cout << "ÇëÑ¡Ôñ 1.ÉıĞò/2.½µĞò£º";
+		cout << "è¯·é€‰æ‹© 1.å‡åº/2.é™åºï¼š";
         int order = getValidInt(1, 2);
         bool asc = (order == 1);
         if (head == NULL || head->next == NULL) {
-        	if(head == NULL) cout << "µ±Ç°ÎŞÔË¶¯Ô±³É¼¨£¡\n";
+        	if(head == NULL) cout << "å½“å‰æ— è¿åŠ¨å‘˜æˆç»©ï¼\n";
 			return;
 		}
         for (Node* i = head; i != NULL; i = i->next) {
@@ -768,11 +843,11 @@ class LinkedList {
         }
     }
     void arrangeName(){
-    	cout << "ÇëÑ¡Ôñ 1.ÉıĞò/2.½µĞò£º";
+    	cout << "è¯·é€‰æ‹© 1.å‡åº/2.é™åºï¼š";
         int order = getValidInt(1, 2);
         bool asc = (order == 1);
         if (head == NULL || head->next == NULL) {
-        	if(head == NULL) cout << "µ±Ç°ÎŞÔË¶¯Ô±³É¼¨£¡\n";
+        	if(head == NULL) cout << "å½“å‰æ— è¿åŠ¨å‘˜æˆç»©ï¼\n";
 			return;
 		}
         for (Node* i = head; i != NULL; i = i->next) {
@@ -786,11 +861,11 @@ class LinkedList {
         }
     }
     void arrangeDomain(){
-    	cout << "ÇëÑ¡Ôñ 1.ÉıĞò/2.½µĞò£º";
+    	cout << "è¯·é€‰æ‹© 1.å‡åº/2.é™åºï¼š";
         int order = getValidInt(1, 2);
         bool asc = (order == 1);
         if (head == NULL || head->next == NULL) {
-        	if(head == NULL) cout << "µ±Ç°ÎŞÔË¶¯Ô±³É¼¨£¡\n";
+        	if(head == NULL) cout << "å½“å‰æ— è¿åŠ¨å‘˜æˆç»©ï¼\n";
 			return;
 		}
         for (Node* i = head; i != NULL; i = i->next) {
@@ -836,29 +911,29 @@ class LinkedList {
     }
     void arrangeAll(){
     	if (head == NULL || head->next == NULL) {
-        	if(head == NULL) cout << "µ±Ç°ÎŞÔË¶¯Ô±³É¼¨£¡\n";
+        	if(head == NULL) cout << "å½“å‰æ— è¿åŠ¨å‘˜æˆç»©ï¼\n";
 			return;
 		}
 		clearScreen();
-		printf("ÏÖÔÚ½øĞĞĞÕÃûÅÅĞò£º\n");
+		printf("ç°åœ¨è¿›è¡Œå§“æ’åºï¼š\n");
 		arrangeName(); 
 		clearScreen();
-    	printf("ÏÖÔÚ½øĞĞÄê·İÅÅĞò£º\n"); 
+    	printf("ç°åœ¨è¿›è¡Œå¹´ä»½æ’åºï¼š\n"); 
 		arrangeYear(); 
 		clearScreen();
-		printf("ÏÖÔÚ½øĞĞÁìÓòÅÅĞò£º\n");
+		printf("ç°åœ¨è¿›è¡Œé¢†åŸŸæ’åºï¼š\n");
 		arrangeDomain();
 		clearScreen();
-		printf("ÏÖÔÚ½øĞĞÖØ¸´Êı¾İÉ¾³ı£º\n");
+		printf("ç°åœ¨è¿›è¡Œé‡å¤æ•°æ®åˆ é™¤ï¼š\n");
         int removed = removeDuplicates();
-        printf("È¥ÖØÍê³É£¬¹²É¾³ı [%d] ÌõÖØ¸´¼ÇÂ¼£¬µ±Ç°¹² [%d] Ìõ¡£\n",
+        printf("å»é‡å®Œæˆï¼Œå…±åˆ é™¤ [%d] æ¡é‡å¤è®°å½•ï¼Œå½“å‰å…± [%d] æ¡ã€‚\n",
                removed, countNodes());
         Sleep(1500);
         clearScreen();
 	}
 	void printAthlete(Node* p){
 		if (p == NULL) return;
-		printf("ĞÕÃû£º%s %s£¬ÁìÓò£º%s£¬³É¼¨£º%s£¬´ï³ÉÈÕÆÚ£º%d/%d/%d\n",
+		printf("å§“åï¼š%s %sï¼Œé¢†åŸŸï¼š%sï¼Œæˆç»©ï¼š%sï¼Œè¾¾æˆæ—¥æœŸï¼š%d/%d/%d\n",
 		p->last_name, p->first_name, p->domain, p->score, p->date_year, p->date_month, p->date_day);
 	}
 };
